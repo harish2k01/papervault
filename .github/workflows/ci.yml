@@ -9,7 +9,7 @@ on:
 jobs:
   backend:
     name: Backend
-    runs-on: papervault-runner
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: apps/api
@@ -40,7 +40,7 @@ jobs:
 
   frontend:
     name: Frontend
-    runs-on: papervault-runner
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: apps/web
@@ -64,9 +64,12 @@ jobs:
 
   helm:
     name: Helm chart
-    runs-on: papervault-runner
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v5
+        with:
+          version: v4.3.1
       - name: Lint chart
         run: helm lint infra/helm/papervault
       - name: Render chart
